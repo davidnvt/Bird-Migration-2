@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Bird Migration | IELTS Academic Reading & Vocabulary</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&family=Merriweather:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root { --bg-body: #f0f4fa; --text-primary: #1a2c3e; --b1-color: #e6b422; --b2-color: #2c9c6e; --c1-color: #d45c8c; --c2-color: #9b59b6; --shadow-sm: 0 12px 30px rgba(0, 0, 0, 0.05); --radius-xl: 28px; --radius-lg: 20px; }
+        body { font-family: 'Inter', sans-serif; background: linear-gradient(145deg, #eef2f9 0%, #e2eaf5 100%); height: 100vh; overflow: hidden; font-size: 0.8rem; } /* reduced base font */
+        .dashboard { display: flex; height: 100%; width: 100%; }
+        .reading-section { width: 58%; background: rgba(255, 255, 255, 0.96); overflow-y: auto; padding: 1.4rem 1.8rem; border-radius: 0 var(--radius-xl) var(--radius-xl) 0; box-shadow: 10px 0 30px -10px rgba(0, 0, 0, 0.08); border-right: 1px solid rgba(0, 0, 0, 0.05); }
+        .quiz-section { width: 42%; background: #f9fbfd; overflow-y: auto; padding: 1.4rem 1.3rem; border-left: 1px solid rgba(0, 0, 0, 0.05); }
+        .reading-section::-webkit-scrollbar, .quiz-section::-webkit-scrollbar { width: 6px; }
+        .reading-section::-webkit-scrollbar-track { background: #e9ecef; border-radius: 10px; }
+        .reading-section::-webkit-scrollbar-thumb { background: #b9c4cf; border-radius: 10px; }
+        h1 { font-family: 'Merriweather', serif; font-size: 1.5rem; font-weight: 700; background: linear-gradient(135deg, #1f3b4c, #2c5a6e); background-clip: text; -webkit-background-clip: text; color: transparent; margin-bottom: 0.3rem; }
+        .brand-link { display: inline-flex; align-items: center; gap: 6px; background: #f1f5f9; padding: 4px 12px; border-radius: 60px; font-weight: 500; font-size: 0.7rem; color: #1e5f7a; text-decoration: none; transition: 0.2s; margin-bottom: 0.8rem; }
+        .brand-group { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 0.4rem 0 0.8rem; }
+        .legend { display: flex; justify-content: center; gap: 0.8rem; margin: 0 0 1rem 0; position: sticky; top: 0; background: rgba(255, 255, 255, 0.85); backdrop-filter: blur(12px); padding: 0.4rem 0.6rem; border-radius: 60px; z-index: 20; }
+        .dot { display: inline-flex; align-items: center; gap: 5px; font-weight: 600; font-size: 0.65rem; padding: 2px 8px; border-radius: 40px; background: white; }
+        .dot span { width: 8px; height: 8px; border-radius: 20px; display: inline-block; }
+        .v { cursor: pointer; position: relative; display: inline-block; font-weight: 600; border-radius: 8px; padding: 0 1px; transition: background 0.1s; font-size: inherit; }
+        .v.b1 { background: rgba(230, 180, 34, 0.12); border-bottom: 1.5px solid var(--b1-color); }
+        .v.b2 { background: rgba(44, 156, 110, 0.1); border-bottom: 1.5px solid var(--b2-color); }
+        .v.c1 { background: rgba(212, 92, 140, 0.1); border-bottom: 1.5px solid var(--c1-color); }
+        .v.c2 { background: rgba(155, 89, 182, 0.1); border-bottom: 1.5px solid var(--c2-color); }
+        .dynamic-tooltip { position: fixed; z-index: 10000; background: #1e2f3c; color: #f0f3f8; border-radius: 18px; padding: 10px 14px; width: 280px; max-width: 85vw; font-size: 0.7rem; line-height: 1.4; box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3); pointer-events: none; font-family: 'Inter', sans-serif; backdrop-filter: blur(4px); border: 1px solid rgba(255,255,255,0.1); }
+        .dynamic-tooltip b { color: #f7d44a; display: block; margin-bottom: 4px; font-size: 0.8rem; }
+        .dynamic-tooltip i { font-size: 0.6rem; color: #bfd7e5; display: inline-block; margin-bottom: 4px; }
+        .dynamic-tooltip .synonym { margin-top: 5px; border-top: 1px solid rgba(255,255,255,0.2); padding-top: 4px; color: #b9e6c9; font-size: 0.65rem; }
+        p { font-family: 'Merriweather', serif; font-size: 0.85rem; line-height: 1.55; color: #1f2f3c; margin-bottom: 1rem; text-align: justify; } /* slightly reduced paragraph size */
+        .vocab-table { width: 100%; border-collapse: collapse; margin: 1.5rem 0 1rem; background: white; border-radius: 20px; overflow: hidden; box-shadow: 0 6px 14px rgba(0, 0, 0, 0.05); font-size: 0.7rem; }
+        .vocab-table th { background: linear-gradient(135deg, #1f3e48 0%, #2c5a6e 100%); color: white; padding: 8px 8px; font-size: 0.75rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; }
+        .vocab-table td { padding: 8px 8px; border-bottom: 1px solid #eef2f8; transition: background 0.2s ease; }
+        .word-cell { font-weight: 700; }
+        .level-badge { display: inline-block; padding: 1px 6px; border-radius: 20px; font-size: 0.6rem; font-weight: 600; margin-left: 5px; }
+        .quiz-card { background: white; border-radius: 20px; margin-bottom: 18px; padding: 0.8rem 1rem; border: 1px solid #eef2f8; box-shadow: 0 4px 10px rgba(0, 0, 0, 0.02); }
+        .opt { display: block; width: 100%; text-align: left; padding: 8px 12px; margin: 5px 0; background: #ffffff; border: 1.5px solid #e2e9f0; border-radius: 40px; font-weight: 500; font-size: 0.75rem; cursor: pointer; transition: 0.2s; }
+        .opt:hover:not(:disabled) { background: #eef6fc; border-color: #7fbbd3; transform: scale(0.98); }
+        .correct { background: #d9f0e3 !important; border-color: #2c9c6e !important; }
+        .wrong { background: #ffe6ea !important; border-color: #e06c7c !important; }
+        .explanation { margin-top: 0.6rem; background: #f2f6f9; border-radius: 16px; padding: 8px 12px; font-size: 0.7rem; border-left: 4px solid #2c9c6e; display: none; animation: fadeIn 0.3s ease; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(-5px); } to { opacity: 1; transform: translateY(0); } }
+        .score-area { background: linear-gradient(105deg, #1f3e48 0%, #17323b 100%); border-radius: 36px; padding: 6px 14px; margin-bottom: 16px; display: flex; justify-content: space-between; align-items: center; color: white; font-weight: 600; font-size: 0.75rem; }
+        .reset-quiz { background: rgba(255,255,245,0.2); border: none; color: white; border-radius: 40px; padding: 4px 12px; cursor: pointer; font-size: 0.65rem; transition: 0.2s; }
+        .reset-quiz:hover { background: rgba(255,255,245,0.35); transform: scale(0.96); }
+        .quiz-header-brand { background: #eef2f9; border-radius: 36px; padding: 6px 12px; margin-bottom: 14px; text-align: center; font-size: 0.7rem; font-weight: 500; display: inline-block; width: 100%; }
+        .section-title { font-size: 1rem; font-weight: 700; margin: 16px 0 8px; padding-bottom: 4px; border-bottom: 2px solid var(--b2-color); color: #1f3e48; }
+        .matching-grid { display: flex; flex-direction: column; gap: 10px; margin: 12px 0; }
+        .match-row { display: flex; flex-direction: column; background: #f8fafc; padding: 6px 10px; border-radius: 14px; }
+        .match-row-header { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+        .match-word { font-weight: 700; width: 90px; color: #1e5f7a; font-size: 0.75rem; }
+        .match-select { flex: 1; padding: 6px 10px; border-radius: 40px; border: 1.5px solid #e2e9f0; background: white; font-size: 0.7rem; cursor: pointer; }
+        .match-detail { margin-top: 6px; padding: 6px; background: #eef2f9; border-radius: 10px; font-size: 0.65rem; display: none; }
+        .match-detail.show { display: block; }
+        .matching-submit { background: #2c9c6e; color: white; border: none; padding: 6px 16px; border-radius: 40px; margin-top: 8px; cursor: pointer; font-weight: 600; font-size: 0.7rem; transition: 0.2s; }
+        @media (max-width: 950px) { .dashboard { flex-direction: column; } .reading-section, .quiz-section { width: 100%; height: 50%; border-radius: 0; } body { overflow: auto; height: auto; } .dashboard { height: auto; } }
+    </style>
+</head>
+<body>
+<div class="dashboard">
+    <div class="reading-section">
+        <div style="text-align:center;">
+            <h1><i class="fas fa-feather-alt"></i> Bird Migration</h1>
+            <div class="brand-group">
+                <a href="https://www.facebook.com/nvtielts/" class="brand-link" target="_blank"><i class="fas fa-graduation-cap"></i> IELTS VĂN THẮNG - Academic Hub</a>
+            </div>
+        </div>
+        <div class="legend">
+            <div class="dot"><span style="background: var(--b1-color);"></span> B1 (Intermediate)</div>
+            <div class="dot"><span style="background: var(--b2-color);"></span> B2 (Upper-Int)</div>
+            <div class="dot"><span style="background: var(--c1-color);"></span> C1 (Advanced)</div>
+            <div class="dot"><span style="background: var(--c2-color);"></span> C2 (Proficient)</div>
+        </div>
+
+        <!-- Bird Migration Reading Passage (all highlights preserved) -->
+        <p><strong>A.</strong> Birds have many <span class="v b1" data-word="unique" data-level="b1">unique</span> design <span class="v b2" data-word="features" data-level="b2">features</span> that enable them to perform such amazing <span class="v b2" data-word="feats" data-level="b2">feats</span> of <span class="v b2" data-word="endurance" data-level="b2">endurance</span>. They are <span class="v b2" data-word="equipped" data-level="b2">equipped</span> with lightweight, <span class="v b1" data-word="hollow" data-level="b1">hollow</span> bones, <span class="v c1" data-word="intricately" data-level="c1">intricately</span> designed <span class="v b1" data-word="feathers" data-level="b1">feathers</span> providing both lift and <span class="v b2" data-word="thrust" data-level="b2">thrust</span> for <span class="v b1" data-word="rapid" data-level="b1">rapid</span> flight, <span class="v b2" data-word="navigation" data-level="b2">navigation</span> systems <span class="v b2" data-word="superior" data-level="b2">superior</span> to any that man has developed, and an <span class="v c1" data-word="ingenious" data-level="c1">ingenious</span> heat-conserving design that, among other things, concentrates all blood <span class="v b2" data-word="circulation" data-level="b2">circulation</span> beneath layers of warm, <span class="v b2" data-word="waterproof" data-level="b2">waterproof</span> <span class="v b2" data-word="plumage" data-level="b2">plumage</span>, leaving them fit to face life in the <span class="v b2" data-word="harshest" data-level="b2">harshest</span> of climates. Their <span class="v c1" data-word="respiratory" data-level="c1">respiratory</span> systems have to perform efficiently during sustained flights at <span class="v b2" data-word="altitude" data-level="b2">altitude</span>, so they have a system of extracting oxygen from their lungs that far <span class="v b2" data-word="exceeds" data-level="b2">exceeds</span> that of any other animal. During the later stages of the summer <span class="v b2" data-word="breeding season" data-level="b2">breeding season</span>, when food is <span class="v b1" data-word="plentiful" data-level="b1">plentiful</span>, their bodies can <span class="v b2" data-word="accumulate" data-level="b2">accumulate</span> considerable <span class="v b2" data-word="layers" data-level="b2">layers</span> of fat, to provide <span class="v b2" data-word="sufficient" data-level="b2">sufficient</span> energy for their long <span class="v b2" data-word="migratory" data-level="b2">migratory</span> flights.</p>
+        <p><strong>B.</strong> The <span class="v b2" data-word="fundamental" data-level="b2">fundamental</span> reason that birds <span class="v b2" data-word="migrate" data-level="b2">migrate</span> is to find <span class="v b2" data-word="adequate" data-level="b2">adequate</span> food during the winter months when it is in short <span class="v b2" data-word="supply" data-level="b2">supply</span>. This particularly applies to birds that <span class="v b2" data-word="breed" data-level="b2">breed</span> in the <span class="v b2" data-word="temperate" data-level="b2">temperate</span> and Arctic regions of the Northern Hemisphere, where food is <span class="v b1" data-word="abundant" data-level="b1">abundant</span> during the short growing season. Many species can <span class="v b2" data-word="tolerate" data-level="b2">tolerate</span> cold temperatures if food is <span class="v b1" data-word="plentiful" data-level="b1">plentiful</span>, but when food is not available, they must migrate. However, <span class="v c1" data-word="intriguing" data-level="c1">intriguing</span> questions remain.</p>
+        <p><strong>C.</strong> One <span class="v b2" data-word="puzzling" data-level="b2">puzzling</span> fact is that many birds journey much further than would be necessary just to find food and good weather. Nobody knows, for instance, why British <span class="v b2" data-word="swallows" data-level="b2">swallows</span>, which could presumably survive equally well if they spent the winter in <span class="v c1" data-word="equatorial" data-level="c1">equatorial</span> Africa, instead fly several thousands of miles further to their preferred winter home in South Africa’s Cape Province. Another mystery involves the huge migrations performed by Arctic <span class="v b2" data-word="terns" data-level="b2">terns</span> and <span class="v b2" data-word="shorebirds" data-level="b2">shorebirds</span> that <span class="v b2" data-word="breed" data-level="b2">breed</span> close to Polar Regions. In general, the further north a migrant species <span class="v b2" data-word="breeds" data-level="b2">breeds</span>, the further south it spends the winter. For Arctic terns, this <span class="v c1" data-word="necessitates" data-level="c1">necessitates</span> an annual round trip of 25,000 miles. Yet, en route to their final destination in <span class="v c2" data-word="far-flung" data-level="c2">far-flung</span> southern <span class="v b2" data-word="latitudes" data-level="b2">latitudes</span>, all these individuals overfly other areas of seemingly suitable habitat <span class="v b2" data-word="spanning" data-level="b2">spanning</span> two <span class="v b2" data-word="hemispheres" data-level="b2">hemispheres</span>. While we may not fully understand birds’ reasons for going to particular places, we can <span class="v b2" data-word="marvel" data-level="b2">marvel</span> at their feats.</p>
+        <p><strong>D.</strong> One of the greatest mysteries is how young birds know how to find the traditional wintering areas without <span class="v c1" data-word="parental guidance" data-level="c1">parental guidance</span>. Very few adults migrate with <span class="v b2" data-word="juveniles" data-level="b2">juveniles</span> in <span class="v b2" data-word="tow" data-level="b2">tow</span>, and youngsters may even have little or no <span class="v c2" data-word="inkling" data-level="c2">inkling</span> of their parents’ appearance. A familiar example is that of the <span class="v b2" data-word="cuckoo" data-level="b2">cuckoo</span>, which lays its eggs in another species’ nest and never <span class="v c1" data-word="reencounters" data-level="c1">reencounters</span> its young. It is <span class="v c1" data-word="mind-boggling" data-level="c1">mind-boggling</span> to consider that, once raised by its <span class="v b2" data-word="host" data-level="b2">host</span> species, the young cuckoo makes its way to <span class="v b2" data-word="ancestral" data-level="b2">ancestral</span> <span class="v b2" data-word="wintering grounds" data-level="b2">wintering grounds</span> in the tropics before returning <span class="v c1" data-word="single-handedly" data-level="c1">single-handedly</span> to northern Europe the next season to seek out a mate among its kind. The obvious <span class="v b2" data-word="implication" data-level="b2">implication</span> is that it <span class="v b2" data-word="inherits" data-level="b2">inherits</span> from its parents an <span class="v c2" data-word="inbuilt" data-level="c2">inbuilt</span> route map and <span class="v b2" data-word="direction-finding" data-level="b2">direction-finding</span> <span class="v b2" data-word="capability" data-level="b2">capability</span>, as well as a mental image of what another cuckoo looks like. Yet nobody has the slightest idea as to how this is possible.</p>
+        <p><strong>E.</strong> Mounting evidence has confirmed that birds use the positions of the sun and stars to obtain compass directions. They also seem to be able to detect the earth’s <span class="v b2" data-word="magnetic field" data-level="b2">magnetic field</span>, probably due to having minute crystals of <span class="v c1" data-word="magnetite" data-level="c1">magnetite</span> in the region of their brains. However, <span class="v b2" data-word="accurate" data-level="b2">accurate</span> navigation also requires an awareness of position and time, especially when lost. Experiments have shown that after being taken thousands of miles over an unfamiliar landmass, birds are still capable of returning rapidly to nest sites. Such phenomenal powers are the product of computing several sophisticated cues, including an inborn map of the night sky and the pull of the earth’s magnetic field. How the birds use their ‘instruments’ remains unknown, but one thing is clear: they see the world with a superior sensory perception to ours. Most small birds migrate at night and take their direction from the position of the setting sun. However, as well as seeing the sun go down, they also seem to see the plane of <span class="v c2" data-word="polarized light" data-level="c2">polarized light</span> caused by it, which <span class="v c1" data-word="calibrates" data-level="c1">calibrates</span> their compass. Travelling at night provides other benefits. Daytime <span class="v b2" data-word="predators" data-level="b2">predators</span> are avoided and the danger of <span class="v c1" data-word="dehydration" data-level="c1">dehydration</span> due to flying for long periods in warm, sunlit skies is reduced. Furthermore, at night the air is generally cool and less <span class="v c1" data-word="turbulent" data-level="c1">turbulent</span> and so <span class="v c1" data-word="conducive" data-level="c1">conducive</span> to sustained, stable flight.</p>
+        <p><strong>F.</strong> Nevertheless, all journeys involve considerable risk, and part of the skill in arriving safely is setting off at the right time. This means <span class="v b2" data-word="accurate" data-level="b2">accurate</span> weather <span class="v b2" data-word="forecasting" data-level="b2">forecasting</span> and <span class="v c1" data-word="utilizing" data-level="c1">utilizing</span> favourable winds. Birds are <span class="v c1" data-word="adept" data-level="c1">adept</span> at both, and, in laboratory tests, some have been shown to <span class="v b2" data-word="detect" data-level="b2">detect</span> the <span class="v b2" data-word="minute" data-level="b2">minute</span> difference in <span class="v c2" data-word="barometric pressure" data-level="c2">barometric pressure</span> between the floor and ceiling of a room. Often birds react to weather changes before there is any <span class="v b1" data-word="visible" data-level="b1">visible</span> sign of them. <span class="v b2" data-word="Lapwings" data-level="b2">Lapwings</span>, which feed on grassland, <span class="v b2" data-word="flee" data-level="b2">flee</span> west from the Netherlands to the British Isles, France, and Spain at the <span class="v b2" data-word="onset" data-level="b2">onset</span> of a <span class="v b2" data-word="cold snap" data-level="b2">cold snap</span>. When the ground surface freezes, the birds could starve. Yet they return to Holland ahead of a <span class="v b2" data-word="thaw" data-level="b2">thaw</span>, their arrival linked to a pressure change <span class="v c2" data-word="presaging" data-level="c2">presaging</span> an improvement in the weather.</p>
+        <p><strong>G.</strong> In one instance a Welsh <span class="v c1" data-word="Manx shearwater" data-level="c1">Manx shearwater</span> carried to America and released was back in its <span class="v b2" data-word="burrow" data-level="b2">burrow</span> on Skokholm Island, off the Pembrokeshire coast, one day before a letter announcing its release! Conversely, each autumn a small number of North American birds are blown across the Atlantic by fast-moving <span class="v c2" data-word="westerly tailwinds" data-level="c2">westerly tailwinds</span>. Not only do they arrive safely in Europe, but, based on <span class="v b2" data-word="ringing" data-level="b2">ringing</span> evidence, some make it back to North America the following spring, after probably spending the winter with European migrants in sunny African climes.</p>
+
+        <table class="vocab-table" id="vocab-table">
+            <thead>汽<th>📖 Word</th><th>🔊 IPA</th><th>🇻🇳 Meaning</th><th>🔁 Synonym(s)</th></thead>
+            <tbody id="vocab-table-body"></tbody>
+        </table>
+    </div>
+
+    <div class="quiz-section">
+        <div class="score-area">
+            <span><i class="fas fa-trophy"></i> MASTERY SCORE</span>
+            <span class="score-badge" id="scoreDisplay">0 / 44</span>
+            <button class="reset-quiz" id="resetQuizBtn"><i class="fas fa-sync-alt"></i> Reset</button>
+        </div>
+        <div class="quiz-header-brand">
+            <i class="fas fa-chalkboard-teacher"></i> <strong>IELTS VĂN THẮNG - Academic Hub</strong> — <a href="https://www.facebook.com/nvtielts/" target="_blank">facebook.com/nvtielts</a>
+        </div>
+        <h1 style="font-size: 1.2rem; margin-bottom: 0.2rem;"><i class="fas fa-question-circle"></i> Vocabulary & Comprehension Quiz</h1>
+        <div id="quiz-container"></div>
+    </div>
+</div>
+
+<script>
+    // ======================= VOCABULARY DATABASE (same as before) =======================
+    const vocabulary = [
+        { w: "unique", lvl: "b1", en: "being the only one of its kind", vn: "Độc đáo, duy nhất", syn: "distinct, exclusive", ipa: "/juːˈniːk/" },
+        { w: "features", lvl: "b2", en: "distinctive attributes or aspects", vn: "Đặc điểm", syn: "characteristics, traits", ipa: "/ˈfiː.tʃəz/" },
+        { w: "feats", lvl: "b2", en: "achievements requiring great skill", vn: "Kỳ tích", syn: "achievements, exploits", ipa: "/fiːts/" },
+        { w: "endurance", lvl: "b2", en: "ability to withstand prolonged effort", vn: "Sức chịu đựng", syn: "stamina, resilience", ipa: "/ɪnˈdjʊə.rəns/" },
+        { w: "equipped", lvl: "b2", en: "provided with necessary items", vn: "Được trang bị", syn: "furnished, supplied", ipa: "/ɪˈkwɪpt/" },
+        { w: "hollow", lvl: "b1", en: "having empty space inside", vn: "Rỗng", syn: "empty, void", ipa: "/ˈhɒl.əʊ/" },
+        { w: "intricately", lvl: "c1", en: "in a very detailed and complicated way", vn: "Phức tạp, tỉ mỉ", syn: "elaborately, complexly", ipa: "/ˈɪn.trɪ.kət.li/" },
+        { w: "feathers", lvl: "b1", en: "soft light body covering of a bird", vn: "Lông vũ", syn: "plumage, plumes", ipa: "/ˈfeð.əz/" },
+        { w: "thrust", lvl: "b2", en: "forward propulsive force", vn: "Lực đẩy", syn: "push, shove", ipa: "/θrʌst/" },
+        { w: "rapid", lvl: "b1", en: "very fast", vn: "Nhanh", syn: "quick, swift", ipa: "/ˈræp.ɪd/" },
+        { w: "navigation", lvl: "b2", en: "process of planning direction", vn: "Định vị, dẫn đường", syn: "direction-finding, piloting", ipa: "/ˌnæv.ɪˈɡeɪ.ʃən/" },
+        { w: "superior", lvl: "b2", en: "higher in quality", vn: "Vượt trội", syn: "better, greater", ipa: "/suːˈpɪə.ri.ər/" },
+        { w: "ingenious", lvl: "c1", en: "clever and inventive", vn: "Khéo léo, tài tình", syn: "inventive, clever", ipa: "/ɪnˈdʒiː.ni.əs/" },
+        { w: "circulation", lvl: "b2", en: "movement of blood through body", vn: "Sự lưu thông", syn: "flow, motion", ipa: "/ˌsɜː.kjəˈleɪ.ʃən/" },
+        { w: "waterproof", lvl: "b2", en: "impervious to water", vn: "Không thấm nước", syn: "water-resistant, impermeable", ipa: "/ˈwɔː.tə.pruːf/" },
+        { w: "plumage", lvl: "b2", en: "bird's feathers collectively", vn: "Bộ lông", syn: "feathers, down", ipa: "/ˈpluː.mɪdʒ/" },
+        { w: "harshest", lvl: "b2", en: "most severe or cruel", vn: "Khắc nghiệt nhất", syn: "severest, toughest", ipa: "/ˈhɑː.ʃɪst/" },
+        { w: "respiratory", lvl: "c1", en: "relating to breathing", vn: "Hô hấp", syn: "pulmonary, breathing", ipa: "/rɪˈspɪr.ə.tər.i/" },
+        { w: "altitude", lvl: "b2", en: "height above sea level", vn: "Độ cao", syn: "elevation, height", ipa: "/ˈæl.tɪ.tjuːd/" },
+        { w: "exceeds", lvl: "b2", en: "is greater than", vn: "Vượt quá", syn: "surpasses, outstrips", ipa: "/ɪkˈsiːdz/" },
+        { w: "breeding season", lvl: "b2", en: "time when animals reproduce", vn: "Mùa sinh sản", syn: "mating period, nesting season", ipa: "phrase" },
+        { w: "plentiful", lvl: "b1", en: "existing in large amounts", vn: "Dồi dào", syn: "abundant, ample", ipa: "/ˈplen.tɪ.fəl/" },
+        { w: "accumulate", lvl: "b2", en: "gather or build up", vn: "Tích lũy", syn: "amass, collect", ipa: "/əˈkjuː.mjə.leɪt/" },
+        { w: "layers", lvl: "b2", en: "sheets or levels", vn: "Lớp", syn: "strata, tiers", ipa: "/ˈleɪ.əz/" },
+        { w: "sufficient", lvl: "b2", en: "enough, adequate", vn: "Đủ", syn: "ample, satisfactory", ipa: "/səˈfɪʃ.ənt/" },
+        { w: "migratory", lvl: "b2", en: "moving from one region to another", vn: "Di cư", syn: "migrating, nomadic", ipa: "/ˈmaɪ.ɡrə.tər.i/" },
+        { w: "fundamental", lvl: "b2", en: "forming a necessary base", vn: "Cơ bản", syn: "basic, essential", ipa: "/ˌfʌn.dəˈmen.təl/" },
+        { w: "migrate", lvl: "b2", en: "move seasonally", vn: "Di cư", syn: "relocate, travel", ipa: "/maɪˈɡreɪt/" },
+        { w: "adequate", lvl: "b2", en: "enough, sufficient", vn: "Đủ", syn: "ample, satisfactory", ipa: "/ˈæd.ə.kwət/" },
+        { w: "supply", lvl: "b2", en: "stock or amount available", vn: "Nguồn cung", syn: "provision, stock", ipa: "/səˈplaɪ/" },
+        { w: "breed", lvl: "b2", en: "produce offspring; reproduce", vn: "Sinh sản, nuôi dưỡng", syn: "reproduce, mate", ipa: "/briːd/" },
+        { w: "temperate", lvl: "b2", en: "mild climate region", vn: "Ôn đới", syn: "moderate, mild", ipa: "/ˈtem.pər.ət/" },
+        { w: "abundant", lvl: "b1", en: "plentiful", vn: "Dồi dào", syn: "plentiful, ample", ipa: "/əˈbʌn.dənt/" },
+        { w: "tolerate", lvl: "b2", en: "endure hardship", vn: "Chịu đựng", syn: "bear, withstand", ipa: "/ˈtɒl.ər.eɪt/" },
+        { w: "intriguing", lvl: "c1", en: "arousing curiosity", vn: "Hấp dẫn, lôi cuốn", syn: "fascinating, captivating", ipa: "/ɪnˈtriː.ɡɪŋ/" },
+        { w: "puzzling", lvl: "b2", en: "confusing", vn: "Khó hiểu", syn: "baffling, perplexing", ipa: "/ˈpʌz.əl.ɪŋ/" },
+        { w: "swallows", lvl: "b2", en: "small migratory birds", vn: "Chim nhạn", syn: "martins, hirundines", ipa: "/ˈswɒl.əʊz/" },
+        { w: "equatorial", lvl: "c1", en: "near the equator", vn: "Xích đạo", syn: "tropical, equatorial", ipa: "/ˌek.wəˈtɔː.ri.əl/" },
+        { w: "terns", lvl: "b2", en: "seabirds with long wings", vn: "Nhàn biển", syn: "sea swallows", ipa: "/tɜːnz/" },
+        { w: "shorebirds", lvl: "b2", en: "birds that live near water", vn: "Chim ven bờ", syn: "waders, coastal birds", ipa: "/ˈʃɔː.bɜːdz/" },
+        { w: "necessitates", lvl: "c1", en: "makes necessary", vn: "Đòi hỏi", syn: "requires, demands", ipa: "/nəˈses.ɪ.teɪts/" },
+        { w: "far-flung", lvl: "c2", en: "distant and remote", vn: "Xa xôi", syn: "distant, faraway", ipa: "/ˌfɑːˈflʌŋ/" },
+        { w: "latitudes", lvl: "b2", en: "distances north or south of equator", vn: "Vĩ độ", syn: "parallels, regions", ipa: "/ˈlæt.ɪ.tjuːdz/" },
+        { w: "spanning", lvl: "b2", en: "extending across", vn: "Trải dài", syn: "covering, stretching", ipa: "/spæn.ɪŋ/" },
+        { w: "hemispheres", lvl: "b2", en: "halves of the earth", vn: "Bán cầu", syn: "halves, spheres", ipa: "/ˈhem.ɪ.sfɪəz/" },
+        { w: "marvel", lvl: "b2", en: "be filled with wonder", vn: "Kinh ngạc", syn: "admire, wonder", ipa: "/ˈmɑː.vəl/" },
+        { w: "parental guidance", lvl: "c1", en: "instruction from parents", vn: "Sự dẫn dắt của bố mẹ", syn: "parenting, upbringing", ipa: "phrase" },
+        { w: "juveniles", lvl: "b2", en: "young birds/animals", vn: "Chim non", syn: "young, fledglings", ipa: "/ˈdʒuː.vən.aɪlz/" },
+        { w: "tow", lvl: "b2", en: "being pulled along", vn: "Kéo theo", syn: "in attendance, along", ipa: "/təʊ/" },
+        { w: "inkling", lvl: "c2", en: "slight knowledge", vn: "Sự biết sơ sơ", syn: "hint, clue", ipa: "/ˈɪŋ.klɪŋ/" },
+        { w: "cuckoo", lvl: "b2", en: "bird known for laying eggs in others' nests", vn: "Chim cu cu", syn: "cuckoo bird", ipa: "/ˈkʊk.uː/" },
+        { w: "reencounters", lvl: "c1", en: "meets again", vn: "Gặp lại", syn: "meets again, reunites", ipa: "/ˌriː.ɪnˈkaʊn.təz/" },
+        { w: "mind-boggling", lvl: "c1", en: "overwhelming, astonishing", vn: "Kinh ngạc, choáng váng", syn: "astounding, staggering", ipa: "/ˈmaɪndˌbɒɡ.əl.ɪŋ/" },
+        { w: "host", lvl: "b2", en: "organism that harbors another", vn: "Vật chủ", syn: "host organism", ipa: "/həʊst/" },
+        { w: "ancestral", lvl: "b2", en: "relating to ancestors", vn: "Tổ tiên", syn: "hereditary, traditional", ipa: "/ænˈses.trəl/" },
+        { w: "wintering grounds", lvl: "b2", en: "places where birds spend winter", vn: "Khu vực trú đông", syn: "overwintering sites", ipa: "phrase" },
+        { w: "single-handedly", lvl: "c1", en: "without help from others", vn: "Một mình", syn: "alone, independently", ipa: "/ˌsɪŋ.ɡəlˈhæn.dɪd.li/" },
+        { w: "implication", lvl: "b2", en: "a likely consequence", vn: "Hàm ý, ẩn ý", syn: "suggestion, inference", ipa: "/ˌɪm.plɪˈkeɪ.ʃən/" },
+        { w: "inherits", lvl: "b2", en: "receives genetically", vn: "Thừa hưởng", syn: "bequeathed, acquires", ipa: "/ɪnˈher.ɪts/" },
+        { w: "inbuilt", lvl: "c2", en: "existing as a natural part", vn: "Vốn có", syn: "built-in, innate", ipa: "/ˈɪn.bɪlt/" },
+        { w: "direction-finding", lvl: "b2", en: "ability to determine direction", vn: "Định hướng", syn: "orientation, navigation", ipa: "phrase" },
+        { w: "capability", lvl: "b2", en: "ability to do something", vn: "Khả năng", syn: "capacity, competence", ipa: "/ˌkeɪ.pəˈbɪl.ə.ti/" },
+        { w: "magnetic field", lvl: "b2", en: "area around a magnet", vn: "Từ trường", syn: "geomagnetic field", ipa: "phrase" },
+        { w: "magnetite", lvl: "c1", en: "magnetic mineral", vn: "Khoáng vật từ tính", syn: "lodestone", ipa: "/ˈmæɡ.nə.taɪt/" },
+        { w: "accurate", lvl: "b2", en: "correct, precise", vn: "Chính xác", syn: "exact, meticulous", ipa: "/ˈæk.jə.rət/" },
+        { w: "polarized light", lvl: "c2", en: "light waves in one plane", vn: "Ánh sáng phân cực", syn: "polarized waves", ipa: "phrase" },
+        { w: "calibrates", lvl: "c1", en: "adjusts precisely", vn: "Hiệu chuẩn", syn: "adjusts, sets", ipa: "/ˈkæl.ɪ.breɪts/" },
+        { w: "predators", lvl: "b2", en: "animals that hunt others", vn: "Động vật săn mồi", syn: "hunters, carnivores", ipa: "/ˈpred.ə.təz/" },
+        { w: "dehydration", lvl: "c1", en: "loss of water", vn: "Mất nước", syn: "drying, desiccation", ipa: "/ˌdiː.haɪˈdreɪ.ʃən/" },
+        { w: "turbulent", lvl: "c1", en: "unstable and rough", vn: "Hỗn loạn", syn: "chaotic, violent", ipa: "/ˈtɜː.bjə.lənt/" },
+        { w: "conducive", lvl: "c1", en: "making something possible", vn: "Có lợi", syn: "favorable, helpful", ipa: "/kənˈdjuː.sɪv/" },
+        { w: "forecasting", lvl: "b2", en: "predicting future events", vn: "Dự báo", syn: "predicting, projecting", ipa: "/ˈfɔː.kɑː.stɪŋ/" },
+        { w: "utilizing", lvl: "c1", en: "making use of", vn: "Sử dụng", syn: "using, employing", ipa: "/ˈjuː.tɪ.laɪ.zɪŋ/" },
+        { w: "adept", lvl: "c1", en: "very skilled", vn: "Thành thạo", syn: "expert, proficient", ipa: "/əˈdept/" },
+        { w: "detect", lvl: "b2", en: "discover or identify presence", vn: "Phát hiện", syn: "notice, perceive", ipa: "/dɪˈtekt/" },
+        { w: "minute", lvl: "b2", en: "extremely small", vn: "Rất nhỏ", syn: "tiny, infinitesimal", ipa: "/maɪˈnjuːt/" },
+        { w: "barometric pressure", lvl: "c2", en: "atmospheric pressure", vn: "Áp suất khí quyển", syn: "air pressure", ipa: "phrase" },
+        { w: "visible", lvl: "b1", en: "able to be seen", vn: "Có thể nhìn thấy", syn: "perceptible, observable", ipa: "/ˈvɪz.ə.bəl/" },
+        { w: "Lapwings", lvl: "b2", en: "wading birds with crest", vn: "Chim te te", syn: "peewits, plovers", ipa: "/ˈlæp.wɪŋz/" },
+        { w: "flee", lvl: "b2", en: "run away from danger", vn: "Chạy trốn", syn: "escape, bolt", ipa: "/fliː/" },
+        { w: "onset", lvl: "b2", en: "beginning, start", vn: "Khởi đầu", syn: "start, commencement", ipa: "/ˈɒn.set/" },
+        { w: "cold snap", lvl: "b2", en: "brief period of very cold weather", vn: "Đợt rét đậm", syn: "cold spell, freeze", ipa: "phrase" },
+        { w: "thaw", lvl: "b2", en: "ice melting", vn: "Tan băng", syn: "melt, defrost", ipa: "/θɔː/" },
+        { w: "presaging", lvl: "c2", en: "indicating beforehand", vn: "Báo trước", syn: "foretelling, foreshadowing", ipa: "/ˈpres.ɪ.dʒɪŋ/" },
+        { w: "Manx shearwater", lvl: "c1", en: "seabird species", vn: "Chim hải âu Manx", syn: "Puffinus puffinus", ipa: "phrase" },
+        { w: "burrow", lvl: "b2", en: "hole dug by an animal", vn: "Hang, tổ", syn: "den, tunnel", ipa: "/ˈbʌr.əʊ/" },
+        { w: "westerly tailwinds", lvl: "c2", en: "winds from west blowing behind", vn: "Gió thuận từ tây", syn: "following winds", ipa: "phrase" },
+        { w: "ringing", lvl: "b2", en: "bird banding for tracking", vn: "Đeo vòng", syn: "banding, tagging", ipa: "/ˈrɪŋ.ɪŋ/" }
+    ];
+
+    // Build vocab table
+    const tbodyEl = document.getElementById("vocab-table-body");
+    vocabulary.forEach(item => {
+        const levelBadge = `<span class="level-badge" style="background:var(--${item.lvl}-color); color:white;">${item.lvl.toUpperCase()}</span>`;
+        tbodyEl.innerHTML += `<tr><td class="word-cell"><b style="color:var(--${item.lvl}-color)">${item.w}</b> ${levelBadge}</td><td><i>${item.ipa}</i></td><td><b>${item.vn}</b></td><td>${item.syn}</td></tr>`;
+    });
+
+    // Tooltip & audio
+    let activeTooltip = null, hideTimeout = null;
+    function getTooltipContent(wordKey) {
+        const entry = vocabulary.find(v => v.w.toLowerCase() === wordKey.toLowerCase());
+        if (entry) {
+            return `<b>📌 ${entry.w} (${entry.lvl.toUpperCase()})</b><i>${entry.ipa}</i><br>🇬🇧 ${entry.en}<br>🇻🇳 ${entry.vn}<div class="synonym">🔁 Synonyms: ${entry.syn}</div>`;
+        } else {
+            return `<b>🔍 ${wordKey}</b><br>Meaning: not found`;
+        }
+    }
+    function createTooltip(content, target) {
+        const rect = target.getBoundingClientRect();
+        const div = document.createElement('div');
+        div.className = 'dynamic-tooltip';
+        div.innerHTML = content;
+        document.body.appendChild(div);
+        const tr = div.getBoundingClientRect();
+        let top = rect.top - tr.height - 10, left = rect.left + rect.width/2 - tr.width/2;
+        if (top < 10) top = rect.bottom + 10;
+        if (left < 10) left = 10;
+        if (left + tr.width > window.innerWidth - 10) left = window.innerWidth - tr.width - 10;
+        div.style.top = `${top}px`; div.style.left = `${left}px`;
+        return div;
+    }
+    function showTooltip(e) {
+        const target = e.currentTarget;
+        const word = target.getAttribute('data-word');
+        if (!word) return;
+        const html = getTooltipContent(word);
+        if (hideTimeout) clearTimeout(hideTimeout);
+        if (activeTooltip) activeTooltip.remove();
+        activeTooltip = createTooltip(html, target);
+    }
+    function hideTooltip() {
+        if (hideTimeout) clearTimeout(hideTimeout);
+        hideTimeout = setTimeout(() => { if(activeTooltip){ activeTooltip.remove(); activeTooltip=null; } }, 150);
+    }
+    document.querySelectorAll('.v').forEach(el => {
+        el.addEventListener('mouseenter', showTooltip);
+        el.addEventListener('mouseleave', hideTooltip);
+        const word = el.getAttribute('data-word');
+        if(word) {
+            el.addEventListener('click', (e) => {
+                e.stopPropagation();
+                window.speechSynthesis.cancel();
+                const utterance = new SpeechSynthesisUtterance(word);
+                utterance.lang = 'en-GB';
+                window.speechSynthesis.speak(utterance);
+            });
+        }
+    });
+
+    // QUIZ LOGIC (unchanged, but works with reduced fonts)
+    const part1_def = [
+        { q: "“Endurance” means:", correct: "Stamina", opts: ["Speed","Stamina","Weakness","Fatigue"] },
+        { q: "“Thrust” means:", correct: "Forward force", opts: ["Backward force","Forward force","Lift","Drag"] },
+        { q: "“Superior” means:", correct: "Better", opts: ["Worse","Better","Equal","Different"] },
+        { q: "“Circulation” refers to:", correct: "Blood flow", opts: ["Air flow","Blood flow","Water flow","Energy flow"] },
+        { q: "“Waterproof” means:", correct: "Impervious to water", opts: ["Water-absorbing","Impervious to water","Easily wet","Transparent"] },
+        { q: "“Exceeds” means:", correct: "Surpasses", opts: ["Falls short","Surpasses","Matches","Decreases"] },
+        { q: "“Plentiful” means:", correct: "Abundant", opts: ["Scarce","Abundant","Limited","Insufficient"] },
+        { q: "“Sufficient” means:", correct: "Enough", opts: ["Lacking","Enough","Excessive","Minimal"] },
+        { q: "“Fundamental” means:", correct: "Basic", opts: ["Optional","Basic","Advanced","Complex"] },
+        { q: "“Minute” (adj) means:", correct: "Very small", opts: ["Very large","Very small","Important","Rapid"] }
+    ];
+    const part2_fill = [
+        { q: "Birds have _______ bones to reduce weight.", correct: "hollow", opts: ["solid","hollow","heavy","dense"] },
+        { q: "Feathers provide lift and _______ for flight.", correct: "thrust", opts: ["drag","thrust","weight","balance"] },
+        { q: "A bird's _______ system extracts oxygen efficiently.", correct: "respiratory", opts: ["digestive","respiratory","circulatory","nervous"] },
+        { q: "During _______ season, food is often plentiful.", correct: "breeding", opts: ["migration","breeding","winter","summer"] },
+        { q: "Birds _______ fat layers for energy.", correct: "accumulate", opts: ["lose","accumulate","burn","waste"] },
+        { q: "The _______ reason for migration is food scarcity.", correct: "fundamental", opts: ["secondary","fundamental","unknown","minor"] },
+        { q: "Daytime _______ are avoided by migrating at night.", correct: "predators", opts: ["prey","predators","winds","storms"] },
+        { q: "Accurate weather _______ helps birds choose departure time.", correct: "forecasting", opts: ["reports","forecasting","analysis","observation"] },
+        { q: "Birds are adept at _______ favourable winds.", correct: "utilizing", opts: ["ignoring","utilizing","fighting","creating"] },
+        { q: "They can detect _______ differences in air pressure.", correct: "minute", opts: ["large","minute","obvious","sudden"] }
+    ];
+    const matchingPairs = [
+        { word: "endurance", definition: "stamina" }, { word: "thrust", definition: "forward force" },
+        { word: "superior", definition: "better" }, { word: "circulation", definition: "blood flow" },
+        { word: "exceeds", definition: "surpasses" }, { word: "plentiful", definition: "abundant" },
+        { word: "fundamental", definition: "basic" }, { word: "predators", definition: "hunters" },
+        { word: "forecasting", definition: "predicting" }, { word: "minute", definition: "tiny" }
+    ];
+    const part4_phrases = [
+        { q: "“Breeding season” refers to:", correct: "Time of reproduction", opts: ["Migration time","Time of reproduction","Feeding period","Resting period"] },
+        { q: "“Cold snap” means:", correct: "Brief cold period", opts: ["Heatwave","Brief cold period","Storm","Windy day"] }
+    ];
+
+    let part1Items = part1_def.map((item, idx) => ({ type: "mcq", id: idx, q: item.q, correct: item.correct, opts: [...item.opts], answered: false }));
+    let part2Items = part2_fill.map((item, idx) => ({ type: "mcq", id: idx, q: item.q, correct: item.correct, opts: [...item.opts], answered: false }));
+    let part4Items = part4_phrases.map((item, idx) => ({ type: "mcq", id: idx, q: item.q, correct: item.correct, opts: [...item.opts], answered: false }));
+    let matchingSelections = new Array(matchingPairs.length).fill("");
+    let matchingSubmitted = false, matchingScore = 0, mcqCorrect = 0;
+    let totalMCQs = part1_def.length + part2_fill.length + part4_phrases.length;
+    let totalPossible = totalMCQs + matchingPairs.length;
+
+    function formatVocabDetails(word) {
+        const info = vocabulary.find(v => v.w.toLowerCase() === word.toLowerCase()) || { en: word, vn: "", syn: "—", ipa: "—" };
+        return `<div style="margin-top:5px; border-top:1px solid #e2e9f0; padding-top:5px;"><strong>📖 ${word}</strong><br>🇬🇧 ${info.en}<br>🇻🇳 ${info.vn}<br>🔊 ${info.ipa}<br>🔁 ${info.syn}</div>`;
+    }
+    function handleMCQ(item, selected, btn, card, expDiv) {
+        if (item.answered) return;
+        item.answered = true;
+        const isCorrect = (selected === item.correct);
+        if (isCorrect) { btn.classList.add('correct'); mcqCorrect++; } else {
+            btn.classList.add('wrong');
+            card.querySelectorAll('.opt').forEach(b => { if (b.innerText === item.correct) b.classList.add('correct'); });
+        }
+        card.querySelectorAll('.opt').forEach(b => b.disabled = true);
+        let explanationHtml = `<div><strong>${isCorrect ? '✅ Correct!' : '❌ Incorrect!'}</strong></div><div><strong>Your choice:</strong> ${selected}${formatVocabDetails(selected)}</div>`;
+        if (!isCorrect) explanationHtml += `<div style="margin-top:8px;"><strong>✔ Correct answer:</strong> ${item.correct}${formatVocabDetails(item.correct)}</div>`;
+        expDiv.innerHTML = explanationHtml;
+        expDiv.style.display = 'block';
+        updateTotalScore();
+    }
+    function renderQuiz() {
+        const container = document.getElementById('quiz-container');
+        container.innerHTML = '';
+        function renderMCQSection(title, items, startNum) {
+            const titleDiv = document.createElement('div'); titleDiv.className = 'section-title'; titleDiv.innerHTML = `<i class="fas fa-list-ul"></i> ${title}`; container.appendChild(titleDiv);
+            items.forEach((item, idx) => {
+                const card = document.createElement('div'); card.className = 'quiz-card';
+                const qP = document.createElement('p'); qP.style.fontWeight = "600"; qP.style.fontSize = "0.8rem"; qP.innerHTML = `<b>${startNum + idx}. ${item.q}</b>`;
+                card.appendChild(qP); const optsDiv = document.createElement('div'); const expDiv = document.createElement('div'); expDiv.className = 'explanation';
+                item.opts.forEach(opt => { const btn = document.createElement('button'); btn.className = 'opt'; btn.innerText = opt; btn.onclick = () => handleMCQ(item, opt, btn, card, expDiv); optsDiv.appendChild(btn); });
+                card.appendChild(optsDiv); card.appendChild(expDiv); container.appendChild(card);
+            });
+        }
+        renderMCQSection("🧠 PART 1: Multiple Choice (Definition)", part1Items, 1);
+        renderMCQSection("✍️ PART 2: Fill in the Blank", part2Items, part1Items.length+1);
+        const matchTitle = document.createElement('div'); matchTitle.className = 'section-title'; matchTitle.innerHTML = `<i class="fas fa-puzzle-piece"></i> 🔗 PART 3: Matching (Synonyms/Definitions)`; container.appendChild(matchTitle);
+        const matchCard = document.createElement('div'); matchCard.className = 'quiz-card'; const grid = document.createElement('div'); grid.className = 'matching-grid';
+        const shuffledMatches = [...matchingPairs];
+        for (let i = shuffledMatches.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [shuffledMatches[i], shuffledMatches[j]] = [shuffledMatches[j], shuffledMatches[i]]; }
+        shuffledMatches.forEach((pair) => {
+            const originalIndex = matchingPairs.findIndex(p => p.word === pair.word);
+            const row = document.createElement('div'); row.className = 'match-row'; const headerDiv = document.createElement('div'); headerDiv.className = 'match-row-header';
+            const wordSpan = document.createElement('span'); wordSpan.className = 'match-word'; wordSpan.innerHTML = `<strong>${pair.word}</strong>`;
+            const select = document.createElement('select'); select.className = 'match-select'; select.innerHTML = `<option value="">-- Select meaning --</option>`;
+            matchingPairs.forEach(defItem => { select.innerHTML += `<option value="${defItem.definition}">${defItem.definition}</option>`; });
+            if (matchingSubmitted) select.disabled = true;
+            if (matchingSelections[originalIndex]) select.value = matchingSelections[originalIndex];
+            select.addEventListener('change', (e) => { if (!matchingSubmitted) matchingSelections[originalIndex] = e.target.value; });
+            headerDiv.appendChild(wordSpan); headerDiv.appendChild(select); row.appendChild(headerDiv);
+            const detailDiv = document.createElement('div'); detailDiv.className = 'match-detail'; row.appendChild(detailDiv); grid.appendChild(row);
+        });
+        matchCard.appendChild(grid);
+        const submitBtn = document.createElement('button'); submitBtn.innerText = matchingSubmitted ? "✔ Matching Completed" : "Submit Matching"; submitBtn.className = 'matching-submit';
+        if (matchingSubmitted) submitBtn.disabled = true;
+        submitBtn.onclick = () => {
+            if (matchingSubmitted) return; matchingSubmitted = true; matchingScore = 0;
+            const rows = grid.querySelectorAll('.match-row');
+            rows.forEach((row, idx) => {
+                const select = row.querySelector('.match-select'); const selectedDef = select.value; const wordSpan = row.querySelector('.match-word strong').innerText;
+                const originalPair = matchingPairs.find(p => p.word === wordSpan); const detailDiv = row.querySelector('.match-detail');
+                const vocabInfo = vocabulary.find(v => v.w.toLowerCase() === originalPair.word) || { en: originalPair.word, vn: "", syn: "—", ipa: "—" };
+                if (selectedDef === originalPair.definition) { matchingScore++; detailDiv.innerHTML = `<i class="fas fa-check-circle" style="color:#2c9c6e;"></i> ✅ Correct! <b>${originalPair.word}</b> → ${originalPair.definition}<br>📖 ${vocabInfo.en}<br>🇻🇳 ${vocabInfo.vn}<br>🔊 ${vocabInfo.ipa}<br>🔁 ${vocabInfo.syn}`; }
+                else { detailDiv.innerHTML = `<i class="fas fa-times-circle" style="color:#d45c8c;"></i> ❌ Incorrect. Correct: ${originalPair.definition}<br><b>${originalPair.word}</b> (${vocabInfo.en})<br>🇻🇳 ${vocabInfo.vn}<br>🔊 ${vocabInfo.ipa}<br>🔁 ${vocabInfo.syn}`; }
+                detailDiv.classList.add('show'); select.disabled = true;
+            });
+            submitBtn.innerText = "Matching Completed"; submitBtn.disabled = true; updateTotalScore();
+        };
+        matchCard.appendChild(submitBtn); container.appendChild(matchCard);
+        renderMCQSection("🧩 PART 4: Phrase & Usage", part4Items, part1Items.length+part2Items.length+1);
+        updateTotalScore();
+    }
+    function updateTotalScore() { const totalMatchScore = matchingSubmitted ? matchingScore : 0; const totalCorrect = mcqCorrect + totalMatchScore; document.getElementById('scoreDisplay').innerText = `${totalCorrect} / ${totalPossible}`; }
+    function resetFullQuiz() { part1Items.forEach(i => i.answered = false); part2Items.forEach(i => i.answered = false); part4Items.forEach(i => i.answered = false); mcqCorrect = 0; matchingSelections.fill(""); matchingSubmitted = false; matchingScore = 0; renderQuiz(); }
+    renderQuiz(); document.getElementById('resetQuizBtn').addEventListener('click', resetFullQuiz);
+</script>
+</body>
+</html>
